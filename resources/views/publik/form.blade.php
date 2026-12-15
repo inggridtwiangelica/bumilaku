@@ -90,6 +90,14 @@
             <button type="button" class="btn btn-garis btn-kecil" id="hapusFile"><i class="bi bi-trash"></i> Hapus</button>
         </div>
 
+        <div class="mb-3">
+    <label for="catatan">Catatan Pesanan (opsional)</label>
+    <textarea id="catatan" name="catatan" rows="3" maxlength="500"
+        placeholder="Contoh: kemasan karung 50 kg, kirim sebelum Jumat">{{ old('catatan') }}</textarea>
+    @error('catatan')
+        <small style="color: #b91c1c">{{ $message }}</small>
+    @enderror
+</div>
         <div style="margin-top:22px">
             <button type="submit" class="btn btn-hijau btn-blok" id="btnKirim" disabled><i class="bi bi-send"></i> Kirim Pesanan</button>
         </div>
