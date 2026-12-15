@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Blokir .env
+    RewriteRule ^\.env - [F,L]
+
+    # Foto upload (pengganti storage:link)
+    RewriteCond %{REQUEST_URI} !^/storage/app/public/
+    RewriteRule ^storage/(.+)$ storage/app/public/$1 [L]
+    RewriteRule ^storage/app/public/ - [L]
+
+    # Selain itu, arahkan ke folder public
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule> 
