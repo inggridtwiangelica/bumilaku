@@ -52,5 +52,4 @@ return [
         'atas_nama' => 'Atas nama',
         'dari' => 'Tanggal awal',
         'sampai' => 'Tanggal akhir',
-    ],
-];
+    ],];

@@ -37,6 +37,7 @@
             <div class="detail-baris"><span>Varian</span><strong>{{ $pesanan->varian->jenis_label }}</strong></div>
             <div class="detail-baris"><span>Jumlah</span><strong>{{ rtrim(rtrim(number_format($pesanan->jumlah_kg, 2, ',', '.'), '0'), ',') }} kg</strong></div>
             <div class="detail-baris"><span>Harga per kg</span><strong>Rp {{ number_format($pesanan->harga_per_kg, 0, ',', '.') }}</strong></div>
+            <div class="detail-baris"><span>Ongkos Kirim</span><strong>Rp {{ number_format($pesanan->ongkir ?? 0, 0, ',', '.') }}</strong></div>
             <div class="detail-baris"><span>Total</span><strong>Rp {{ number_format($pesanan->total, 0, ',', '.') }}</strong></div>
             <div class="detail-baris"><span>Tanggal Pesan</span><strong>{{ $pesanan->created_at->format('d/m/Y H:i') }}</strong></div>
         </div>

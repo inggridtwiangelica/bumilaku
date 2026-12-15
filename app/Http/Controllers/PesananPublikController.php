@@ -9,6 +9,7 @@ use App\Models\Varian;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use App\Services\OngkirService;
 
 class PesananPublikController extends Controller
 {
@@ -78,10 +79,11 @@ class PesananPublikController extends Controller
             return back()->withInput()->withErrors(['tipe_bayar' => 'Pilih tipe pembayaran.']);
         }
 
-        $total = (int) round($jumlah * $varian->harga_per_kg);
+        $ongkir = OngkirService::hitung($jumlah);
+        $total = (int) round($jumlah * $varian->harga_per_kg) + $ongkir;
         $nominal = $tipe === 'dp' ? intdiv($total, 2) : $total;
 
-        $pesanan = DB::transaction(function () use ($request, $varian, $jumlah, $tipe, $total, $nominal) {
+        $pesanan = DB::transaction(function () use ($request, $varian, $jumlah, $ongkir, $tipe, $total, $nominal) {
             $urut = Pesanan::whereDate('created_at', today())->lockForUpdate()->count() + 1;
             $kode = 'BL'.now()->format('Ymd').'-'.str_pad((string) $urut, 3, '0', STR_PAD_LEFT);
 
@@ -92,6 +94,7 @@ class PesananPublikController extends Controller
                 'varian_id' => $varian->id,
                 'jumlah_kg' => $jumlah,
                 'harga_per_kg' => $varian->harga_per_kg,
+                'ongkir' => $ongkir,
                 'total' => $total,
                 'tipe_bayar' => $tipe,
                 'metode' => $request->metode,
