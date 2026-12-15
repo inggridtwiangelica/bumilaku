@@ -31,6 +31,7 @@
                 <div class="baris"><span>Jumlah</span><strong>{{ rtrim(rtrim(number_format($pesanan->jumlah_kg, 2, ',', '.'), '0'), ',') }} kg</strong></div>
             </div>
             <div>
+                <div class="baris"><span>Ongkos Kirim</span><strong>Rp {{ number_format($pesanan->ongkir ?? 0, 0, ',', '.') }}</strong></div>
                 <div class="baris"><span>Total Harga</span><strong>Rp {{ number_format($pesanan->total, 0, ',', '.') }}</strong></div>
                 <div class="baris"><span>Pembayaran</span><strong>{{ $pesanan->tipe_bayar === 'dp' ? 'DP 50%' : 'Penuh' }}</strong></div>
                 @if($pesanan->tipe_bayar === 'dp' && $dp)
