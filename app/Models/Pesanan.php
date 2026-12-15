@@ -9,8 +9,17 @@ class Pesanan extends Model
     protected $table = 'pesanan';
 
     protected $fillable = [
-        'kode', 'nama_pembeli', 'no_wa', 'varian_id', 'jumlah_kg',
-        'harga_per_kg', 'total', 'tipe_bayar', 'metode', 'status',
+        'kode',
+        'nama_pembeli',
+        'no_wa',
+        'varian_id',
+        'jumlah_kg',
+        'harga_per_kg',
+        'ongkir',
+        'total',
+        'tipe_bayar',
+        'metode',
+        'status',
     ];
 
     protected $casts = [
