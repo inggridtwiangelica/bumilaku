@@ -102,6 +102,7 @@
             <p class="kecil" id="rVarian">-</p>
             <div class="rbaris"><span>Jumlah</span><strong id="rJumlah">0 kg</strong></div>
             <div class="rbaris"><span>Harga per kg</span><strong id="rHarga">-</strong></div>
+            <div class="rbaris"><span>Ongkos Kirim</span><strong id="rOngkir">Rp 0</strong></div>
             <div class="rtotal"><span>Total Harga</span><span id="rTotal">Rp 0</span></div>
             <div class="rbaris"><span>Tipe Pembayaran</span><strong id="rTipe">Penuh</strong></div>
             <div class="rbaris"><span>Metode Pembayaran</span><strong id="rMetode">-</strong></div>
@@ -119,11 +120,20 @@
     const DATA = @json($data);
     const AWAL = @json($varianAwal ? (int) $varianAwal : null);
     const BATAS = 1000;
+    const TARIF_DASAR = 10000;
+    const BATAS_DASAR_KG = 5;
+    const TAMBAHAN_PER_KG = 4000;
     const REKENING = @json($situs['no_rekening']);
 
     const $ = function (id) { return document.getElementById(id); };
     const rp = function (n) { return 'Rp ' + Math.round(n).toLocaleString('id-ID'); };
     const nilai = function (nama) { const e = document.querySelector('input[name=' + nama + ']:checked'); return e ? e.value : null; };
+    const hitungOngkir = function (kg) {
+        if (!kg || kg <= 0) return 0;
+        const kgBulat = Math.ceil(kg);
+        if (kgBulat <= BATAS_DASAR_KG) return TARIF_DASAR;
+        return TARIF_DASAR + ((kgBulat - BATAS_DASAR_KG) * TAMBAHAN_PER_KG);
+    };
 
     const selKom = $('komoditas'), boxVarian = $('boxVarian'), inJumlah = $('jumlah'), inFile = $('bukti');
     let varianId = null;
@@ -145,7 +155,9 @@
     function hitung() {
         const k = komoditasAktif(), v = varianAktif();
         const jumlah = parseFloat(inJumlah.value) || 0;
-        const total = v ? v.harga * jumlah : 0;
+        const ongkir = jumlah >= 1 ? hitungOngkir(jumlah) : 0;
+        const subtotal = v ? Math.round(v.harga * jumlah) : 0;
+        const total = subtotal + ongkir;
         const besar = jumlah > BATAS;
         const tipe = besar ? (nilai('tipe_bayar') || 'penuh') : 'penuh';
         const dp = Math.floor(total / 2);
@@ -159,6 +171,7 @@
         $('rVarian').textContent = v ? v.label : '-';
         $('rJumlah').textContent = jumlah.toLocaleString('id-ID') + ' kg';
         $('rHarga').textContent = v ? rp(v.harga) : '-';
+        $('rOngkir').textContent = rp(ongkir);
         $('rTotal').textContent = rp(total);
         $('rTipe').textContent = tipe === 'dp' ? 'DP 50%' : 'Penuh';
         $('rMetode').textContent = metode === 'tunai' ? 'Tunai' : (metode === 'transfer' ? 'Transfer' : '-');
