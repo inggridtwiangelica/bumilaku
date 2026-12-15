@@ -89,6 +89,10 @@
             <div class="rincian">
                 <div>
                     <h3 style="color:var(--hijau-tua);margin-bottom:6px">Rincian Pesanan</h3>
+                    <div>
+    <strong>Catatan Pembeli</strong>
+    <p>{!! nl2br(e($pesanan->catatan ?: '-')) !!}</p>
+</div>
                     <div class="baris"><span>Kode Pesanan</span><strong>#{{ $pesanan->kode }}</strong></div>
                     <div class="baris"><span>Nama</span><strong>{{ $pesanan->nama_pembeli }}</strong></div>
                     <div class="baris"><span>Komoditas</span><strong>{{ $pesanan->varian->komoditas->nama }}</strong></div>
