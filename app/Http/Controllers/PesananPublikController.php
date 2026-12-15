@@ -60,6 +60,7 @@ class PesananPublikController extends Controller
             'jumlah_kg' => ['required', 'numeric', 'min:1', 'max:100000000'],
             'metode' => ['required', 'in:tunai,transfer'],
             'bukti' => ['required', 'image', 'mimes:jpg,jpeg,png', 'max:5120'],
+            'catatan' => ['nullable', 'string', 'max:500'],
         ]);
 
         $varian = Varian::findOrFail($request->varian_id);
@@ -103,6 +104,7 @@ class PesananPublikController extends Controller
                 'nominal' => $nominal,
                 'bukti' => $request->file('bukti')->store('bukti', 'public'),
                 'status' => 'menunggu',
+                'catatan' => $request->catatan,
             ]);
 
             return $pesanan;
